@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — Листок (Bootstrap)</title>
+  <meta name="description" content="Адрес, телефон, режим работы чайной лавки «Листок» и форма обратной связи на Bootstrap 5.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+  <header class="sticky-top border-bottom site-navbar">
+    <nav class="navbar navbar-expand-lg" aria-label="Основное меню">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" href="index.html">
+          <img src="images/logo.svg" alt="" width="36" height="36">
+          <span>Листок</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Открыть меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог</a></li>
+            <li class="nav-item"><a class="nav-link" href="product.html">Чай недели</a></li>
+            <li class="nav-item"><a class="nav-link" href="order.html">Заявка</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="contacts.html">Контакты</a></li>
+          </ul>
+          <a class="btn btn-primary btn-sm rounded-pill px-3" href="order.html">Оформить заявку</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-4">
+    <div class="container">
+      <nav aria-label="Хлебные крошки">
+        <ol class="breadcrumb small mb-3">
+          <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Контакты</li>
+        </ol>
+      </nav>
+
+      <h1 class="fw-bold mb-2">Контакты</h1>
+      <p class="text-body-secondary mb-4">Приходите на бесплатную дегустацию в нашу лавку или напишите нам через форму ниже.</p>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm mb-4">
+            <div class="card-body">
+              <h2 class="h5 fw-bold mb-3">Чайная лавка в Москве</h2>
+              <dl class="row mb-0 small">
+                <dt class="col-sm-4 text-body-secondary">Адрес</dt>
+                <dd class="col-sm-8">г. Москва, ул. Чайная, д. 12, 1 этаж (м. «Китай-город»)</dd>
+                <dt class="col-sm-4 text-body-secondary">Телефон</dt>
+                <dd class="col-sm-8"><a href="tel:+74951234567">+7 (495) 123-45-67</a></dd>
+                <dt class="col-sm-4 text-body-secondary">E-mail</dt>
+                <dd class="col-sm-8"><a href="mailto:hello@listok-tea.ru">hello@listok-tea.ru</a></dd>
+                <dt class="col-sm-4 text-body-secondary">Режим работы</dt>
+                <dd class="col-sm-8 mb-0">Пн–Пт 10:00–21:00 · Сб–Вс 11:00–20:00</dd>
+              </dl>
+            </div>
+          </div>
+
+          <figure class="mb-0">
+            <img src="images/map.svg" class="img-fluid rounded-4 border shadow-sm w-100" alt="Схема проезда к чайной лавке на ул. Чайная, 12">
+            <figcaption class="small text-body-secondary mt-2">5 минут пешком от метро «Китай-город», вход со стороны сквера.</figcaption>
+          </figure>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-body p-4">
+              <h2 class="h5 fw-bold mb-3">Обратная связь</h2>
+              <div class="alert alert-warning small" role="alert">
+                Для покупки чая удобнее воспользоваться <a class="alert-link" href="order.html">формой заявки</a>.
+              </div>
+              <form action="contacts.html" method="get">
+                <div class="mb-3">
+                  <label for="fbName" class="form-label">Ваше имя <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="fbName" name="name" required>
+                </div>
+                <div class="mb-3">
+                  <label for="fbEmail" class="form-label">E-mail <span class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text">@</span>
+                    <input type="email" class="form-control" id="fbEmail" name="email" placeholder="name@example.ru" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="fbTopic" class="form-label">Тема</label>
+                  <select class="form-select" id="fbTopic" name="topic">
+                    <option value="question">Вопрос о чае</option>
+                    <option value="tasting">Запись на дегустацию</option>
+                    <option value="order">Вопрос по заказу</option>
+                    <option value="partner">Сотрудничество</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="fbMessage" class="form-label">Сообщение <span class="text-danger">*</span></label>
+                  <textarea class="form-control" id="fbMessage" name="message" rows="4" required></textarea>
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="fbConsent" name="consent" required>
+                  <label class="form-check-label small" for="fbConsent">Согласен на обработку персональных данных</label>
+                </div>
+                <button type="submit" class="btn btn-primary rounded-pill px-4">Отправить сообщение</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer py-5 mt-auto">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 text-white fw-bold fs-4 mb-2" href="index.html">
+            <img src="images/logo.svg" alt="" width="34" height="34">
+            <span>Листок</span>
+          </a>
+          <p class="small text-white-50 mb-0">Чайная лавка с 2019 года. Привозим настоящий китайский чай и учим его заваривать.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="h6 text-white mb-3">Разделы</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="product.html">Чай недели</a></li>
+            <li><a href="order.html">Оформить заявку</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-white mb-3">Навигация</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="index.html#advantages">Преимущества</a></li>
+            <li><a href="index.html#popular">Популярное</a></li>
+            <li><a href="index.html#faq">Вопросы и ответы</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-3">
+          <h2 class="h6 text-white mb-3">Контакты</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><a href="mailto:hello@listok-tea.ru">hello@listok-tea.ru</a></li>
+            <li class="text-white-50">Москва, ул. Чайная, 12</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-light border-opacity-25 my-4">
+      <div class="d-flex flex-wrap justify-content-between gap-2 small text-white-50">
+        <span>© 2026 Чайная лавка «Листок». КР №2 (Bootstrap 5).</span>
+        <span>Липецкий Алексей, ЭФБО-06-25</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

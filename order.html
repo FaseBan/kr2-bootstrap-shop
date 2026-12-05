@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оформление заявки — Листок (Bootstrap)</title>
+  <meta name="description" content="Форма оформления заявки на покупку чая в лавке «Листок» на компонентах Bootstrap 5.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+  <header class="sticky-top border-bottom site-navbar">
+    <nav class="navbar navbar-expand-lg" aria-label="Основное меню">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" href="index.html">
+          <img src="images/logo.svg" alt="" width="36" height="36">
+          <span>Листок</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Открыть меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог</a></li>
+            <li class="nav-item"><a class="nav-link" href="product.html">Чай недели</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="order.html">Заявка</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+          </ul>
+          <a class="btn btn-primary btn-sm rounded-pill px-3" href="catalog.html">В каталог</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-4">
+    <div class="container">
+      <nav aria-label="Хлебные крошки">
+        <ol class="breadcrumb small mb-3">
+          <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+          <li class="breadcrumb-item"><a href="catalog.html">Каталог</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Оформление заявки</li>
+        </ol>
+      </nav>
+
+      <h1 class="fw-bold mb-2">Оформление заявки</h1>
+      <p class="text-body-secondary mb-4">Заполните поля ниже — менеджер свяжется с вами в течение часа для подтверждения заказа.</p>
+
+      <div class="row g-4 align-items-start">
+        <!-- Форма на Bootstrap-компонентах -->
+        <div class="col-12 col-lg-8">
+          <div class="card shadow-sm">
+            <div class="card-body p-4">
+              <form action="order.html" method="get">
+                <h2 class="h5 fw-bold mb-3">1. Контактные данные</h2>
+                <div class="row g-3 mb-4">
+                  <div class="col-12">
+                    <label for="orderName" class="form-label">Имя и фамилия <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="orderName" name="name" placeholder="Алексей Липецкий" required>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="orderEmail" class="form-label">E-mail <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text">@</span>
+                      <input type="email" class="form-control" id="orderEmail" name="email" placeholder="name@example.ru" required>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="orderPhone" class="form-label">Телефон <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text">+7</span>
+                      <input type="tel" class="form-control" id="orderPhone" name="phone" placeholder="(900) 000-00-00" required>
+                    </div>
+                  </div>
+                </div>
+
+                <h2 class="h5 fw-bold mb-3">2. Выбор товара</h2>
+                <div class="row g-3 mb-4">
+                  <div class="col-12 col-md-8">
+                    <label for="orderProduct" class="form-label">Сорт чая <span class="text-danger">*</span></label>
+                    <select class="form-select" id="orderProduct" name="product" required>
+                      <option value="">— Выберите сорт —</option>
+                      <option value="tieguanyin" selected>Те Гуань Инь (улун) — 890 ₽</option>
+                      <option value="puer">Шу пуэр «Гун Тин» — 960 ₽</option>
+                      <option value="longjing">Лунцзин «Колодец дракона» — 1 050 ₽</option>
+                      <option value="dahongpao">Да Хун Пао — 1 290 ₽</option>
+                      <option value="dianhong">Дянь Хун «Золотые почки» — 780 ₽</option>
+                      <option value="baimudan">Бай Му Дань «Белый пион» — 740 ₽</option>
+                      <option value="set">Подобрать стартовый набор</option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label for="orderQty" class="form-label">Количество</label>
+                    <div class="input-group">
+                      <input type="number" class="form-control" id="orderQty" name="quantity" value="1" min="1" max="20">
+                      <span class="input-group-text">шт.</span>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <p class="form-label mb-2">Фасовка</p>
+                    <div class="d-flex flex-wrap gap-3">
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="weight" id="w50" value="50" checked>
+                        <label class="form-check-label" for="w50">50 г</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="weight" id="w100" value="100">
+                        <label class="form-check-label" for="w100">100 г</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="weight" id="w250" value="250">
+                        <label class="form-check-label" for="w250">250 г</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <h2 class="h5 fw-bold mb-3">3. Доставка и комментарий</h2>
+                <div class="row g-3 mb-4">
+                  <div class="col-12 col-md-6">
+                    <label for="orderDelivery" class="form-label">Способ доставки</label>
+                    <select class="form-select" id="orderDelivery" name="delivery">
+                      <option value="courier">Курьер по Москве (350 ₽)</option>
+                      <option value="pvz">Пункт выдачи (от 250 ₽)</option>
+                      <option value="post">Почта России (от 300 ₽)</option>
+                      <option value="pickup">Самовывоз из лавки (бесплатно)</option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="orderPromo" class="form-label">Промокод</label>
+                    <div class="input-group">
+                      <input type="text" class="form-control" id="orderPromo" name="promo" placeholder="TEA2026">
+                      <button class="btn btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#deliveryInfoModal">Условия</button>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <label for="orderComment" class="form-label">Комментарий к заявке</label>
+                    <textarea class="form-control" id="orderComment" name="comment" rows="3" placeholder="Адрес, удобное время звонка или пожелания по вкусу"></textarea>
+                  </div>
+                </div>
+
+                <div class="form-check mb-4">
+                  <input class="form-check-input" type="checkbox" id="orderConsent" name="consent" required>
+                  <label class="form-check-label small" for="orderConsent">
+                    Я согласен на обработку персональных данных <span class="text-danger">*</span>
+                  </label>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4">Отправить заявку</button>
+                  <button type="reset" class="btn btn-outline-secondary btn-lg rounded-pill px-4">Очистить</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Боковая колонка с подсказками -->
+        <aside class="col-12 col-lg-4 d-flex flex-column gap-3">
+          <div class="alert alert-success mb-0" role="alert">
+            <h2 class="alert-heading h6 fw-bold">Бесплатная доставка от 3 000 ₽</h2>
+            <p class="small mb-0">А ещё к каждому такому заказу кладём пробник нового сорта 10 г в подарок.</p>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-header fw-semibold">Как проходит заказ</div>
+            <ol class="list-group list-group-numbered list-group-flush small">
+              <li class="list-group-item">Вы отправляете заявку на сайте.</li>
+              <li class="list-group-item">Менеджер уточняет детали по телефону.</li>
+              <li class="list-group-item">Мы фасуем свежий чай в день оплаты.</li>
+              <li class="list-group-item">Присылаем трек-номер на e-mail.</li>
+            </ol>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h2 class="h6 fw-bold">Остались вопросы?</h2>
+              <p class="small text-body-secondary mb-2">Позвоните нам: <a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+              <a class="btn btn-outline-primary btn-sm rounded-pill" href="contacts.html">Страница контактов</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Модальное окно с условиями доставки и промокодов -->
+  <div class="modal fade" id="deliveryInfoModal" tabindex="-1" aria-labelledby="deliveryInfoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="deliveryInfoModalLabel">Условия акций и доставки</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body small">
+          <p>Промокод <strong>TEA2026</strong> даёт скидку 10% на первый заказ от 1 500 ₽.</p>
+          <p class="mb-0">Бесплатная доставка действует для курьера по Москве и пунктов выдачи по России при сумме заказа от 3 000 ₽.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary btn-sm" data-bs-dismiss="modal">Понятно</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer py-5 mt-auto">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <a class="d-inline-flex align-items-center gap-2 text-white fw-bold fs-4 mb-2" href="index.html">
+            <img src="images/logo.svg" alt="" width="34" height="34">
+            <span>Листок</span>
+          </a>
+          <p class="small text-white-50 mb-0">Чайная лавка с 2019 года. Привозим настоящий китайский чай и учим его заваривать.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="h6 text-white mb-3">Разделы</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="product.html">Чай недели</a></li>
+            <li><a href="order.html">Оформить заявку</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="h6 text-white mb-3">Навигация</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="index.html#advantages">Преимущества</a></li>
+            <li><a href="index.html#popular">Популярное</a></li>
+            <li><a href="index.html#faq">Вопросы и ответы</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-3">
+          <h2 class="h6 text-white mb-3">Контакты</h2>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><a href="mailto:hello@listok-tea.ru">hello@listok-tea.ru</a></li>
+            <li class="text-white-50">Москва, ул. Чайная, 12</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-light border-opacity-25 my-4">
+      <div class="d-flex flex-wrap justify-content-between gap-2 small text-white-50">
+        <span>© 2026 Чайная лавка «Листок». КР №2 (Bootstrap 5).</span>
+        <span>Липецкий Алексей, ЭФБО-06-25</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
