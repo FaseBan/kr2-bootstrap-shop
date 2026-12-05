@@ -1,0 +1,159 @@
+/* =========================================================
+   Чайная лавка «Листок» — пользовательские стили поверх Bootstrap 5
+   Подключается ПОСЛЕ vendor/bootstrap/css/bootstrap.min.css
+   ========================================================= */
+
+:root {
+  --tea-primary: #2f6b3f;
+  --tea-primary-dark: #1f4a2b;
+  --tea-primary-soft: #e6efe0;
+  --tea-accent: #c8873a;
+  --tea-bg: #faf7f0;
+
+  /* Точечное переопределение переменных Bootstrap */
+  --bs-primary: #2f6b3f;
+  --bs-primary-rgb: 47, 107, 63;
+  --bs-link-color: #2f6b3f;
+  --bs-link-hover-color: #1f4a2b;
+  --bs-body-bg: #faf7f0;
+  --bs-body-color: #2a2a26;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, .navbar-brand {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Фирменные кнопки поверх .btn-primary / .btn-outline-primary */
+.btn-primary {
+  --bs-btn-bg: var(--tea-primary);
+  --bs-btn-border-color: var(--tea-primary);
+  --bs-btn-hover-bg: var(--tea-primary-dark);
+  --bs-btn-hover-border-color: var(--tea-primary-dark);
+  --bs-btn-active-bg: var(--tea-primary-dark);
+  --bs-btn-active-border-color: var(--tea-primary-dark);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--tea-primary);
+  --bs-btn-border-color: var(--tea-primary);
+  --bs-btn-hover-bg: var(--tea-primary);
+  --bs-btn-hover-border-color: var(--tea-primary);
+  --bs-btn-active-bg: var(--tea-primary-dark);
+  --bs-btn-active-border-color: var(--tea-primary-dark);
+}
+
+/* Шапка */
+.site-navbar {
+  background-color: rgba(250, 247, 240, 0.96);
+  backdrop-filter: blur(6px);
+}
+
+.site-navbar .nav-link.active {
+  color: var(--tea-primary);
+  font-weight: 600;
+}
+
+/* Hero-блок */
+.hero-section {
+  background: linear-gradient(135deg, var(--tea-primary-soft) 0%, #f5efe0 100%);
+  border-bottom: 1px solid #e1dfd4;
+}
+
+.hero-carousel img {
+  border-radius: 1rem;
+  object-fit: cover;
+  max-height: 380px;
+}
+
+/* Карточки товаров */
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(42, 42, 38, 0.12);
+}
+
+.product-card__media {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+}
+
+.product-card__img {
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+}
+
+.product-card--sold-out .product-card__img {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+
+/* Секции с мягким фоном */
+.section-soft {
+  background-color: var(--tea-primary-soft);
+}
+
+/* Баннер призыва к действию */
+.cta-box {
+  background: linear-gradient(120deg, var(--tea-primary-dark), var(--tea-primary));
+}
+
+/* Подвал */
+.site-footer {
+  background-color: var(--tea-primary-dark);
+  color: #e6eee0;
+}
+
+.site-footer a {
+  color: #dce7d5;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Акцентные цвета активного элемента пагинации и табов */
+.page-link {
+  color: var(--tea-primary);
+}
+
+.active > .page-link,
+.page-link.active {
+  background-color: var(--tea-primary);
+  border-color: var(--tea-primary);
+}
+
+.nav-tabs .nav-link {
+  color: var(--tea-primary-dark);
+}
+
+.nav-tabs .nav-link.active {
+  font-weight: 600;
+  color: var(--tea-primary);
+}
