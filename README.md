@@ -1,72 +1,66 @@
-# Чайная лавка «Листок» — kr2-bootstrap-shop
+# Чайная лавка «Листок» (`kr2-bootstrap-shop`)
 
-## Контрольная работа №2
+Контрольная работа №2 по дисциплине «Фронтенд и бэкенд разработка» (3 семестр, 2026/2027).  
+Тема: «CSS-фреймворки: разработка интерфейса на Bootstrap или альтернативном CSS-фреймворке».
 
-**Тема:** «CSS-фреймворки: разработка интерфейса на Bootstrap или альтернативном CSS-фреймворке».
+Студент: Липецкий Алексей  
+Группа: ЭФБО-06-25
 
-Отдельная реализация интернет-магазина китайского чая «Листок» на базе **Bootstrap 5.3.8** (локальное подключение без CDN) с точечной настройкой оформления через `css/custom.css`.
+Репозиторий: https://github.com/FaseBan/kr2-bootstrap-shop  
+GitHub Pages: https://faseban.github.io/kr2-bootstrap-shop/
 
-- **Студент:** Липецкий Алексей
-- **Группа:** ЭФБО-06-25
-- **Дисциплина:** Фронтенд и бэкенд разработка, 3 семестр, 2026/2027 уч. год
+## О проекте
 
-## Ссылки
-
-- Репозиторий: https://github.com/FaseBan/kr2-bootstrap-shop
-- GitHub Pages: https://faseban.github.io/kr2-bootstrap-shop/
-
-## Используемый фреймворк
-
-Bootstrap 5.3.8.
+Сайт интернет-магазина китайского чая «Листок», сделанный на **Bootstrap 5.3.8**. Это отдельная версия магазина на CSS-фреймворке (не переделка КР №1): главная страница, каталог, карточка товара, оформление заявки и контакты.
 
 ## Подключение Bootstrap
 
-В проекте Bootstrap подключён **локально** (без CDN). Скомпилированные файлы фреймворка размещены в папке `vendor/bootstrap/`:
+Bootstrap подключён **локально**, без CDN. Файлы лежат в папке `vendor/bootstrap/`:
 
-- `vendor/bootstrap/css/bootstrap.min.css` — стили фреймворка (подключается первым в `<head>`);
-- `css/custom.css` — пользовательские стили поверх Bootstrap (подключается после `bootstrap.min.css` для переопределения переменных и точечной настройки);
-- `vendor/bootstrap/js/bootstrap.bundle.min.js` — скрипты интерактивных компонентов (navbar, modal, carousel, accordion, tabs, offcanvas, dismissible alert).
+- `vendor/bootstrap/css/bootstrap.min.css` — базовые стили Bootstrap;
+- `css/custom.css` — свои стили (подключён после Bootstrap, чтобы переопределять цвета и отдельные блоки);
+- `vendor/bootstrap/js/bootstrap.bundle.min.js` — JS для меню, модалок, карусели, вкладок, аккордеона и offcanvas.
 
 ## Структура проекта
 
 ```
 kr2-bootstrap-shop/
-├── index.html          # главная: navbar, alert, hero + carousel, преимущества, популярные товары, FAQ accordion, modal
-├── catalog.html        # каталог: breadcrumb, offcanvas-фильтры, сетка карточек, badges, pagination
-├── product.html        # карточка товара: carousel, выбор фасовки, tabs (характеристики/описание/заваривание), table, modal
-├── order.html          # форма заявки: form-control, form-select, input-group, form-check, alert, modal условий
-├── contacts.html       # [доп.] контакты, схема проезда, форма обратной связи
+├── index.html          # главная страница
+├── catalog.html        # каталог товаров с фильтрами
+├── product.html        # страница товара
+├── order.html          # форма заявки
+├── contacts.html       # контакты и обратная связь
 ├── css/
-│   └── custom.css      # точечные фирменные стили поверх Bootstrap
+│   └── custom.css
 ├── vendor/
 │   └── bootstrap/
 │       ├── css/bootstrap.min.css
 │       └── js/bootstrap.bundle.min.js
-├── images/             # SVG-иллюстрации, логотип, favicon, схема проезда
+├── images/
 ├── README.md
 └── .gitignore
 ```
 
-## Реализованные компоненты Bootstrap
+## Какие компоненты Bootstrap использованы
 
-- **Сетка:** `container`, `row`, `col-12`, `col-md-*`, `col-lg-*`, `col-xl-*`, `g-*`, `gx-*`, `gy-*`;
-- **Навигация:** `navbar` с адаптивным сворачиванием (`navbar-toggler`, `collapse navbar-collapse`), `breadcrumb`;
-- **Карточки и кнопки:** `card`, `btn`, `btn-primary`, `btn-outline-primary`, `btn-group`, `btn-check`;
-- **Значки и сообщения:** `badge`, `alert`, `alert-dismissible fade show`;
-- **Формы:** `form-control`, `form-select`, `input-group` (`input-group-text`), `form-check`, `form-switch`;
-- **Модальные окна:** `modal` (быстрая заявка на главной, «Купить в 1 клик» на странице товара, условия акций на странице заявки);
-- **Дополнительные компоненты:** `carousel`, `accordion`, `nav-tabs` + `tab-content`, `offcanvas-lg`, `pagination`, `list-group`, `table-responsive`.
+- Сетка: `container`, `row`, `col-12`, `col-md-*`, `col-lg-*`, `col-xl-*`, `g-*`, `gx-*`, `gy-*`
+- Навигация: `navbar` (с мобильным меню), `breadcrumb`
+- Карточки и кнопки: `card`, `btn`, `btn-group`, `btn-check`
+- Метки и уведомления: `badge`, `alert` (в том числе закрываемый)
+- Формы: `form-control`, `form-select`, `input-group`, `form-check`, `form-switch`
+- Модальные окна: `modal` (на главной, на странице товара и в заявке)
+- Дополнительно: `carousel`, `accordion`, `nav-tabs`, `offcanvas-lg`, `pagination`, `list-group`, `table-responsive`
 
-## Самостоятельные доработки
+## Что доработано самостоятельно
 
-1. **Локальное подключение Bootstrap 5.3.8** в `vendor/bootstrap/` — проект полностью работает офлайн без зависимости от CDN.
-2. **Дополнительная страница** `contacts.html` с реквизитами, схемой проезда и формой обратной связи.
-3. **Расширенный набор интерактивных Bootstrap-компонентов:** карусель (`carousel`) в hero и галерее товара, аккордеон (`accordion`) для FAQ, вкладки (`nav-tabs`) на странице товара, выдвижная панель фильтров (`offcanvas-lg`) для мобильных экранов в каталоге, пагинация (`pagination`) и закрываемый баннер (`alert-dismissible`).
-4. **Фирменное оформление в `css/custom.css`** через переопределение CSS-переменных Bootstrap (`--bs-primary`, `--bs-body-bg`, `--bs-link-color`) без дублирования стандартных правил фреймворка.
-5. **Улучшенный сценарий заявки:** выбор фасовки, `input-group` для телефона, e-mail, количества и промокода, модальное окно с условиями акций и пошаговая памятка в `list-group`.
+- Подключил Bootstrap локально в `vendor/bootstrap/`, чтобы сайт открывался без интернета и CDN.
+- Добавил страницу `contacts.html` с адресом, схемой проезда и формой обратной связи.
+- Добавил дополнительные компоненты Bootstrap: карусель в шапке и в карточке товара, аккордеон с вопросами на главной, вкладки на странице товара, выдвижные фильтры `offcanvas` на мобильном экране в каталоге и пагинацию.
+- Настроил цвета магазина в `css/custom.css` через переменные `--bs-primary` и `--bs-body-bg`.
+- Дополнил форму заявки выбором фасовки, полями `input-group` (телефон, e-mail, количество, промокод) и модалкой с условиями доставки.
 
-## Как проверить проект
+## Как посмотреть и проверить
 
 1. Открыть `index.html` в браузере (или перейти по ссылке GitHub Pages).
-2. Проверить адаптивность в DevTools (`375px`, `768px`, `1200px`): перестроение карточек, сворачивание `navbar` в бургер-меню и открытие `offcanvas`-фильтров в каталоге.
-3. Проверить интерактивные компоненты: переключение слайдов `carousel`, раскрытие `accordion` и вкладок `nav-tabs`, открытие и закрытие `modal`, закрытие `alert`.
+2. В DevTools проверить ширины `375px`, `768px`, `1200px` — сетка перестраивается, в шапке появляется кнопка меню, а в каталоге фильтры уходят в `offcanvas`.
+3. Проверить работу карусели, вкладок, аккордеона, закрытия `alert` и открытия/закрытия модальных окон.
