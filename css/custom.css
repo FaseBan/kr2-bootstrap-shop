@@ -1,7 +1,4 @@
-/* =========================================================
-   Чайная лавка «Листок» — пользовательские стили поверх Bootstrap 5
-   Подключается ПОСЛЕ vendor/bootstrap/css/bootstrap.min.css
-   ========================================================= */
+/* Дополнительные стили для магазина «Листок» поверх Bootstrap */
 
 :root {
   --tea-primary: #2f6b3f;
@@ -10,7 +7,7 @@
   --tea-accent: #c8873a;
   --tea-bg: #faf7f0;
 
-  /* Точечное переопределение переменных Bootstrap */
+  /* Переопределение основных цветов Bootstrap */
   --bs-primary: #2f6b3f;
   --bs-primary-rgb: 47, 107, 63;
   --bs-link-color: #2f6b3f;
@@ -38,7 +35,7 @@ h1, h2, h3, .navbar-brand {
   font-family: Georgia, "Times New Roman", serif;
 }
 
-/* Фирменные кнопки поверх .btn-primary / .btn-outline-primary */
+/* Кнопки в фирменных цветах */
 .btn-primary {
   --bs-btn-bg: var(--tea-primary);
   --bs-btn-border-color: var(--tea-primary);
@@ -138,7 +135,7 @@ h1, h2, h3, .navbar-brand {
   text-decoration: underline;
 }
 
-/* Акцентные цвета активного элемента пагинации и табов */
+/* Пагинация и вкладки */
 .page-link {
   color: var(--tea-primary);
 }
